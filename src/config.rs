@@ -2661,6 +2661,8 @@ impl UserDefaultConfig {
 
 #[derive(Debug, Default, Serialize, Deserialize, Clone)]
 pub struct AbPeer {
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    pub note: String,
     #[serde(
         default,
         deserialize_with = "deserialize_string",
@@ -2801,6 +2803,10 @@ macro_rules! deserialize_default {
 
 #[derive(Debug, Default, Serialize, Deserialize, Clone)]
 pub struct GroupPeer {
+    #[serde(default)]
+    pub alias: String,
+    #[serde(default)]
+    pub alias_row_id: u64,
     #[serde(
         default,
         deserialize_with = "deserialize_string",
@@ -2851,6 +2857,8 @@ pub struct GroupUser {
 
 #[derive(Debug, Default, Serialize, Deserialize, Clone)]
 pub struct Group {
+    #[serde(default)]
+    pub api_server: String,
     #[serde(
         default,
         deserialize_with = "deserialize_string",
